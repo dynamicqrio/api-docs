@@ -1,3 +1,9 @@
+<p>
+  <a href="https://dynamicqr.io/docs/api">
+    <img src="https://dynamicqr.io/images/logo/brand.png" alt="DynamicQR" height="40" />
+  </a>
+</p>
+
 # DynamicQR REST API v1 Documentation & OpenAPI 3.1
 
 Official machine-readable **OpenAPI 3.1 specification**, **Postman / Insomnia / Bruno collection**, and runnable examples for the [DynamicQR](https://dynamicqr.io) REST API (`https://dynamicqr.io/api/v1`).
