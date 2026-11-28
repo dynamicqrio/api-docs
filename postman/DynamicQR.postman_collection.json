@@ -1,0 +1,230 @@
+{
+  "info": {
+    "name": "DynamicQR REST API v1",
+    "description": "Official Postman / Insomnia / Bruno collection for https://dynamicqr.io/api/v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{DYNAMICQR_API_KEY}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://dynamicqr.io/api/v1"
+    },
+    {
+      "key": "DYNAMICQR_API_KEY",
+      "value": "dqr_live_YOUR_API_KEY"
+    },
+    {
+      "key": "qrId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "Get Usage & Plan Limits",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/usage"
+          }
+        }
+      ]
+    },
+    {
+      "name": "QR Codes",
+      "item": [
+        {
+          "name": "List QR Codes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/qr-codes?page=1"
+          }
+        },
+        {
+          "name": "Create Dynamic Link QR Code (with Smart Redirects)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"link\",\n  \"name\": \"App Download Campaign\",\n  \"link\": \"https://example.com/app\",\n  \"slug\": \"app-download\",\n  \"fg_color\": \"#465fff\",\n  \"bg_color\": \"#ffffff\",\n  \"dot_style\": \"rounded\",\n  \"frame_style\": \"bottom\",\n  \"frame_label\": \"GET APP\",\n  \"tags\": [\"Campaign\", \"2026\"],\n  \"routing_rules\": [\n    {\"type\": \"os\", \"match\": \"ios\", \"url\": \"https://apps.apple.com/app/example\"},\n    {\"type\": \"os\", \"match\": \"android\", \"url\": \"https://play.google.com/store/apps/details?id=com.example\"}\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/qr-codes"
+          }
+        },
+        {
+          "name": "Get QR Code Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/qr-codes/{{qrId}}"
+          }
+        },
+        {
+          "name": "Update Dynamic Link QR Code",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"App Download Campaign v2\",\n  \"link\": \"https://example.com/app-v2\"\n}"
+            },
+            "url": "{{baseUrl}}/qr-codes/{{qrId}}"
+          }
+        },
+        {
+          "name": "Download Vector SVG",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/qr-codes/{{qrId}}/download/svg"
+          }
+        },
+        {
+          "name": "Download 2000px PNG",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/qr-codes/{{qrId}}/download/png?size=2000"
+          }
+        },
+        {
+          "name": "Delete QR Code",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/qr-codes/{{qrId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics & Reports",
+      "item": [
+        {
+          "name": "Get Single QR Code Scan Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/qr-codes/{{qrId}}/stats?range=month"
+          }
+        },
+        {
+          "name": "Export Single QR Code Scan Stats (CSV)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/qr-codes/{{qrId}}/stats/export?range=month"
+          }
+        },
+        {
+          "name": "Enable Public Client Analytics Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enabled\": true,\n  \"regenerate\": false\n}"
+            },
+            "url": "{{baseUrl}}/qr-codes/{{qrId}}/share"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bulk & Print",
+      "item": [
+        {
+          "name": "Generate A4 PDF Label Print Sheet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [1],\n  \"paper\": \"a4\",\n  \"columns\": 3,\n  \"show_labels\": true,\n  \"show_cut_guides\": true\n}"
+            },
+            "url": "{{baseUrl}}/qr-codes/print-sheet"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks & Custom Domains",
+      "item": [
+        {
+          "name": "List Scan Webhooks",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/webhooks"
+          }
+        },
+        {
+          "name": "Create Scan Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Production Scan Listener\",\n  \"url\": \"https://example.com/webhooks/dynamicqr\"\n}"
+            },
+            "url": "{{baseUrl}}/webhooks"
+          }
+        },
+        {
+          "name": "List Custom Domains",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/domains"
+          }
+        },
+        {
+          "name": "Register Custom Short Domain",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"host\": \"qr.example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/domains"
+          }
+        }
+      ]
+    }
+  ]
+}
