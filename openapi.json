@@ -298,7 +298,7 @@
                     }
                 ],
                 "responses": {
-                    "200": {
+                    "204": {
                         "description": "Deleted"
                     }
                 },
@@ -1108,7 +1108,7 @@
                     }
                 ],
                 "responses": {
-                    "200": {
+                    "204": {
                         "description": "Deleted"
                     }
                 },
